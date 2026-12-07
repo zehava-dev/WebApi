@@ -1,12 +1,13 @@
 ﻿using Enitity;
+using Enitity.Models;
 
 namespace Service
 {
     public interface IUserService
     {
-        User Get(int id);
-        User Post(LoginUser user);
-        User Post(User user);
-        void Put(int id, User user);
+         Task<User> Get(int id);
+         Task<User> Post(LoginUser user);
+         Task<User> Post(User user);
+        Task Put(int id, User user);
     }
 }

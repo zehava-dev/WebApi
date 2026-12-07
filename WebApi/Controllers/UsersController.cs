@@ -3,6 +3,7 @@ using System.Text.Json;
 using Enitity;
 using Service;
 using Repository;
+using Enitity.Models;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -31,9 +32,9 @@ namespace WebApi.Controllers
 
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
-        public ActionResult< string > Get(int id)
+        public async Task< ActionResult< User >> Get(int id)
         {
-            User user = service.Get(id);    
+            User user =await service.Get(id);    
             if(user==null)
                 return NoContent();
 
@@ -45,17 +46,17 @@ namespace WebApi.Controllers
         
         // POST api/<UsersController>
         [HttpPost]
-        public ActionResult<User> Post([FromBody] User user)
+        public async Task<ActionResult<User>> Post([FromBody] User user)
         {
-          service.Post(user);
-            return CreatedAtAction(nameof(Get), new { id = user.id }, user);
+          await service.Post(user);
+            return CreatedAtAction(nameof(Get), new { id = user.Id }, user);
         }
 
         [HttpPost("Login")]
-        public ActionResult<User> Post([FromBody] LoginUser luser)
+        public async Task<ActionResult<User>> Post([FromBody] LoginUser luser)
         {
 
-            User user = service.Post(luser);
+            User user = await service.Post(luser);
             if (user == null)
                 return NoContent();
 
@@ -67,9 +68,9 @@ namespace WebApi.Controllers
 
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
-        public void Put(int id ,[FromBody] User userToUpdate)
+        public async Task Put(int id ,[FromBody] User userToUpdate)
         {
-            service.Put(id, userToUpdate);  
+           await service.Put(id, userToUpdate);  
         }
 
         // DELETE api/<UsersController>/5

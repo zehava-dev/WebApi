@@ -1,12 +1,13 @@
 ﻿using Enitity;
+using Enitity.Models;
 
 namespace Repository
 {
     public interface IUserRepository
     {
-        User Get(int id);
-        User Post(LoginUser luser);
-        User Post(User user);
-        void Put(int id, User userToUpdate);
+        Task<User> Get(int id);
+        Task<User> Post(LoginUser luser);
+        Task<User> Post(User user);
+         Task Put(int id, User userToUpdate);
     }
 }

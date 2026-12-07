@@ -1,9 +1,8 @@
-﻿using Enitity;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Enitity.Models;
+
 using System.Text.Json;
 using Repository;
+using Enitity;
 
 namespace Service
 {
@@ -15,22 +14,22 @@ namespace Service
             this.repository = repository;
         }
 
-        public User Get(int id)
+        public async Task<User> Get(int id)
         {
 
-            return repository.Get(id);
+            return await repository.Get(id);
         }
-        public User Post(User user)
+        public async Task<User> Post(User user)
         {
-            return repository.Post(user);
+            return await repository.Post(user);
         }
-        public User Post(LoginUser user)
+        public async Task<User> Post(LoginUser user)
         {
-            return repository.Post(user);
+            return await repository.Post(user);
         }
-        public void Put(int id, User user)
+        public async Task  Put(int id, User user)
         {
-            repository.Put(id, user);
+           await repository.Put(id, user);
         }
 
     }

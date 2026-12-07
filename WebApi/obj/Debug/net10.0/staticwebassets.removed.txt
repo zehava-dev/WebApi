@@ -1,0 +1,6 @@
+M:\נוסבכר\WebApi - Copy - Copy\WebApi\wwwroot\password.js
+M:\נוסבכר\WebApi - Copy - Copy\WebApi\wwwroot\home.html
+M:\נוסבכר\WebApi - Copy - Copy\WebApi\wwwroot\UserDetailsJava.js
+M:\נוסבכר\WebApi - Copy - Copy\WebApi\wwwroot\UserDetails.html
+M:\נוסבכר\WebApi - Copy - Copy\WebApi\wwwroot\java.js
+M:\נוסבכר\WebApi - Copy - Copy\WebApi\wwwroot\AfterTheUpdate.html

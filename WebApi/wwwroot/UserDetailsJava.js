@@ -91,7 +91,8 @@ const put = async () => {
         
 
     };
-    if (num < 2) {
+   
+    if (r < 2) {
         alert("the passwors is low!")
         return
     }
