@@ -21,3 +21,15 @@ M:\נוסבכר\WebApi - Copy - Copy\Enitity\obj\Debug\net10.0\refint\Enitity.dl
 M:\נוסבכר\WebApi - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.pdb
 M:\נוסבכר\WebApi - Copy - Copy\Enitity\obj\Debug\net10.0\ref\Enitity.dll
 M:\נוסבכר\WebApi - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.csproj.AssemblyReference.cache
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\bin\Debug\net10.0\Enitity.deps.json
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\bin\Debug\net10.0\Enitity.dll
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\bin\Debug\net10.0\Enitity.pdb
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.csproj.AssemblyReference.cache
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.GeneratedMSBuildEditorConfig.editorconfig
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.AssemblyInfoInputs.cache
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.AssemblyInfo.cs
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.csproj.CoreCompileInputs.cache
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.dll
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\refint\Enitity.dll
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\Enitity.pdb
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Enitity\obj\Debug\net10.0\ref\Enitity.dll

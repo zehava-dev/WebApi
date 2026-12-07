@@ -1,8 +1,7 @@
 ﻿
 using Enitity.Models;
-
+using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
-using Enitity;
 
 
 

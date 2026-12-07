@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Enitity
+namespace Enitity.Models
 {
     public class LoginUser
     {

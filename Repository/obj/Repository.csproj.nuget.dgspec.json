@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\ghgfh\\WebApi - Copy - Copy\\Repository\\Repository.csproj": {}
+    "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Repository\\Repository.csproj": {}
   },
   "projects": {
-    "D:\\ghgfh\\WebApi - Copy - Copy\\Enitity\\Enitity.csproj": {
+    "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Enitity\\Enitity.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\ghgfh\\WebApi - Copy - Copy\\Enitity\\Enitity.csproj",
+        "projectUniqueName": "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Enitity\\Enitity.csproj",
         "projectName": "Enitity",
-        "projectPath": "D:\\ghgfh\\WebApi - Copy - Copy\\Enitity\\Enitity.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "D:\\ghgfh\\WebApi - Copy - Copy\\Enitity\\obj\\",
+        "projectPath": "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Enitity\\Enitity.csproj",
+        "packagesPath": "C:\\Users\\9017\\.nuget\\packages\\",
+        "outputPath": "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Enitity\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\9017\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -46,7 +46,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -74,7 +74,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -352,20 +352,20 @@
         }
       }
     },
-    "D:\\ghgfh\\WebApi - Copy - Copy\\Repository\\Repository.csproj": {
+    "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Repository\\Repository.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\ghgfh\\WebApi - Copy - Copy\\Repository\\Repository.csproj",
+        "projectUniqueName": "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Repository\\Repository.csproj",
         "projectName": "Repository",
-        "projectPath": "D:\\ghgfh\\WebApi - Copy - Copy\\Repository\\Repository.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "D:\\ghgfh\\WebApi - Copy - Copy\\Repository\\obj\\",
+        "projectPath": "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Repository\\Repository.csproj",
+        "packagesPath": "C:\\Users\\9017\\.nuget\\packages\\",
+        "outputPath": "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Repository\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\9017\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -382,8 +382,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\ghgfh\\WebApi - Copy - Copy\\Enitity\\Enitity.csproj": {
-                "projectPath": "D:\\ghgfh\\WebApi - Copy - Copy\\Enitity\\Enitity.csproj"
+              "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Enitity\\Enitity.csproj": {
+                "projectPath": "M:\\נוסבכר\\WebApi - Copy - Copy - Copy\\Enitity\\Enitity.csproj"
               }
             }
           }
@@ -398,7 +398,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -420,7 +420,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -28,3 +28,18 @@ M:\נוסבכר\WebApi - Copy - Copy\Repository\obj\Debug\net10.0\Repository.dll
 M:\נוסבכר\WebApi - Copy - Copy\Repository\obj\Debug\net10.0\refint\Repository.dll
 M:\נוסבכר\WebApi - Copy - Copy\Repository\obj\Debug\net10.0\Repository.pdb
 M:\נוסבכר\WebApi - Copy - Copy\Repository\obj\Debug\net10.0\ref\Repository.dll
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\Repository.csproj.AssemblyReference.cache
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\Repository.GeneratedMSBuildEditorConfig.editorconfig
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\Repository.AssemblyInfoInputs.cache
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\Repository.AssemblyInfo.cs
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\Repository.csproj.CoreCompileInputs.cache
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\Repository.dll
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\refint\Repository.dll
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\Repository.pdb
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\bin\Debug\net10.0\Repository.deps.json
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\bin\Debug\net10.0\Repository.dll
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\bin\Debug\net10.0\Repository.pdb
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\bin\Debug\net10.0\Enitity.dll
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\bin\Debug\net10.0\Enitity.pdb
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\Repository.csproj.Up2Date
+M:\נוסבכר\WebApi - Copy - Copy - Copy\Repository\obj\Debug\net10.0\ref\Repository.dll

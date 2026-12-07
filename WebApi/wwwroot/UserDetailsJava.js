@@ -92,10 +92,7 @@ const put = async () => {
 
     };
    
-    if (r < 2) {
-        alert("the passwors is low!")
-        return
-    }
+   
     try {
         const response = await fetch(`api/Users/${id}`, {
             method: 'PUT',

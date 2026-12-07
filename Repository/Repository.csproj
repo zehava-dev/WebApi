@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="users.txt" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Enitity\Enitity.csproj" />
   </ItemGroup>
 

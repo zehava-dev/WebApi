@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
-using Enitity;
 using Service;
 using Repository;
 using Enitity.Models;
@@ -10,16 +9,28 @@ using Enitity.Models;
 namespace WebApi.Controllers
 
 {
+
+    
     
     [Route("api/[controller]")]
     [ApiController]
     public class UsersController : ControllerBase
     
     {
+
+        private readonly ILogger<UsersController> _logger;
+
+
+
+
         IUserService service;
-        public UsersController(IUserService service)
+        public UsersController(IUserService service , ILogger<UsersController> logger)
         {
             this.service = service;
+            _logger = logger;
+
+            _logger.LogInformation($"someone open the application");
+
         }
         static string filePath = "users.txt";
 
@@ -48,6 +59,9 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<ActionResult<User>> Post([FromBody] User user)
         {
+            _logger.LogInformation($"new user sign in by name -{user.Name} password :{user.Password}");
+
+
           await service.Post(user);
             return CreatedAtAction(nameof(Get), new { id = user.Id }, user);
         }
