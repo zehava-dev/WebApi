@@ -4,6 +4,9 @@ using Service;
 using Repository;
 using Enitity.Models;
 using Enitity;
+using AutoMapper;
+using DTO;
+
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -22,16 +25,19 @@ namespace WebApi.Controllers
         private readonly ILogger<UsersController> _logger;
 
 
-
-
-        IUserService service;
-        public UsersController(IUserService service , ILogger<UsersController> logger)
+        IMapper mapper;
+        IConfiguration configuration;
+        IUserService Userservice;
+        IPasswordService Passwordservice;
+ 
+        public UsersController(IUserService Userservice, ILogger<UsersController> logger ,IMapper mapper, IPasswordService Passwordservice, IConfiguration configuration)
         {
-            this.service = service;
+            this.configuration= configuration; 
+            this.Userservice = Userservice;
             _logger = logger;
-
+            this.Passwordservice= Passwordservice;
             _logger.LogInformation($"someone open the application");
-
+            this.mapper=mapper;
         }
         static string filePath = "users.txt";
 
@@ -46,11 +52,13 @@ namespace WebApi.Controllers
         [HttpGet("{id}")]
         public async Task< ActionResult< User >> Get(int id)
         {
-            User user =await service.Get(id);    
+            User user =await Userservice.Get(id);    
             if(user==null)
                 return NoContent();
 
-            return Ok(user);
+            UserResDTO userDTO = mapper.Map<User, UserResDTO>(user);
+
+            return Ok(userDTO);
          
            
            
@@ -58,24 +66,35 @@ namespace WebApi.Controllers
         
         // POST api/<UsersController>
         [HttpPost]
-        public async Task<ActionResult<User>> Post([FromBody] User user)
+        public async Task<ActionResult<User>> Post([FromBody] UserReqDTO UserReqDTO)
         {
-            _logger.LogInformation($"new user sign in by name -{user.FirstName} password :{user.Password}");
+            _logger.LogInformation($"new user sign in by name -{UserReqDTO.FirstName} password :{UserReqDTO.Password}");
 
+            int StrengthOfPassword = Passwordservice.Post(UserReqDTO.Password);
+            if (StrengthOfPassword < configuration.GetValue<int>("PasswordStrong", 3))
+                return BadRequest();
+            
 
-          await service.Post(user);
-            return CreatedAtAction(nameof(Get), new { id = user.Id }, user);
+            User user=mapper.Map<UserReqDTO ,User>(UserReqDTO);
+
+          await Userservice.Post(user);
+            UserResDTO userResDTO = mapper.Map<User, UserResDTO>(user);
+
+            return CreatedAtAction(nameof(Get), new { id = userResDTO.Id }, userResDTO);
         }
 
         [HttpPost("Login")]
-        public async Task<ActionResult<User>> Post([FromBody] LoginUser luser)
+        public async Task<ActionResult<User>> Post([FromBody] UserLoginDTO userLoginDTO)
         {
 
-            User user = await service.Post(luser);
-            if (user == null)
+
+            User user = await Userservice.Post(userLoginDTO);
+            UserResDTO userDTO = mapper.Map<User, UserResDTO>(user);
+            if (userDTO == null)
                 return NoContent();
 
-            return Ok(user);
+
+            return Ok(userDTO);
 
 
 
@@ -83,9 +102,15 @@ namespace WebApi.Controllers
 
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
-        public async Task Put(int id ,[FromBody] User userToUpdate)
+        public async Task<ActionResult> Put(int id ,[FromBody] UserReqDTO UserReqDTO)
         {
-           await service.Put(id, userToUpdate);  
+            int StrengthOfPassword = Passwordservice.Post(UserReqDTO.Password);
+            if (StrengthOfPassword < configuration.GetValue<int>("PasswordStrong", 3))
+                return BadRequest();
+            User user = mapper.Map<UserReqDTO, User>(UserReqDTO);
+            await Userservice.Put(id, user);
+            return Ok();
+
         }
 
         // DELETE api/<UsersController>/5

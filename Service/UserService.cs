@@ -1,6 +1,6 @@
 ﻿using Enitity;
 using Enitity.Models;
-
+using DTO;
 
 using System.Text.Json;
 using Repository;
@@ -24,7 +24,7 @@ namespace Service
         {
             return await repository.Post(user);
         }
-        public async Task<User> Post(Enitity.LoginUser user)
+        public async Task<User> Post(UserLoginDTO user)
         {
             return await repository.Post(user);
         }

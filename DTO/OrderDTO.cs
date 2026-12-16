@@ -16,7 +16,7 @@ namespace DTO
             int Id,
            DateOnly? OrderDate,
 
-            int? OrderSum,
+            int? Sum,
 
             int? UserId,
 
@@ -30,7 +30,8 @@ namespace DTO
 
            DateOnly? OrderDate,
 
-            int? OrderSum,
+              int? Sum,
+
 
             int? UserId,
 

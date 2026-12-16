@@ -1,8 +1,9 @@
 ﻿
+using DTO;
+using Enitity;
 using Enitity.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
-using Enitity;
 
 
 
@@ -46,11 +47,11 @@ namespace Repository
 
         }
 
-        public async Task<User> Post(LoginUser luser)
+        public async Task<User> Post(UserLoginDTO luser)
         {
            
 
-            return await myShop.Users.Where(user=>user.Email==luser.email && user.Password==luser.password).FirstOrDefaultAsync();
+            return await myShop.Users.Where(user=>user.Email==luser.Email && user.Password==luser.Password).FirstOrDefaultAsync();
 
 
         }

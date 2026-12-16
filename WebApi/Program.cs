@@ -25,6 +25,7 @@ builder.Services.AddTransient<IOrderService, OrderService>();
 
 builder.Services.AddTransient<IPasswordService, PasswordService>();
 builder.Services.AddOpenApi();
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Host.UseNLog();
 
 var app = builder.Build();

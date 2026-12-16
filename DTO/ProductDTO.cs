@@ -4,7 +4,23 @@ using System.Text;
 
 namespace DTO
 {
-    internal class ProductDTO
+    public class ProductDTO
     {
+        public record ProductResDTO
+  (
+
+      int id,
+
+      string ProductName,
+
+      int CategoryName,
+
+      int Price,
+
+      string Description,
+
+      string ImageName
+  );
+
     }
 }
