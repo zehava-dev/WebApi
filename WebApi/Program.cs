@@ -22,6 +22,8 @@ builder.Services.AddTransient<ICategoryService, CategoryService>();
 
 builder.Services.AddTransient<IOrderRepository, OrderRepository>();
 builder.Services.AddTransient<IOrderService, OrderService>();
+
+builder.Services.AddTransient<IPasswordService, PasswordService>();
 builder.Services.AddOpenApi();
 builder.Host.UseNLog();
 

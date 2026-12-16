@@ -1,4 +1,7 @@
-﻿let num=0
+﻿let num = 0
+
+const progress = document.querySelector("progress");
+
 const checkPassword = async () => {
 
 
@@ -22,14 +25,12 @@ const checkPassword = async () => {
             num = res;
 
             if (res < 2) {
-                alert("your password is ")
+                alert("your password is low ")
             }
 
 
         }
-        else {
-            throw Error("error")
-        }
+       
 
 
     }
@@ -58,35 +59,40 @@ const postData = async () => {
         password
 
     };
-    if (num < 2) {
-        alert("the passwors is low!")
-        return
-    }
-    try {
-        const response = await fetch('api/Users', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(user)
-        });
+   // checkPassword()
+   
 
-        const currentUser = await response.json();
-        
-        if (response.ok)
-        {
-            alert("your sign was succsed")
-           
+    try {
+        if (progress.value < 2) {
+            throw Error("Your password is not strong enough.")
+
         }
         else {
-            throw Error("error")
+            const response = await fetch('api/Users', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(user)
+            });
+
+            const currentUser = await response.json();
+
+            if (response.ok) {
+                alert("your sign was succsed")
+
+            }
+            else {
+                throw Error("error")
+            }
         }
+       
 
 
     }
 
     catch (e) {
-        alert("error")
+        alert(e.message)
     }
     
 
