@@ -18,19 +18,20 @@ namespace Repository
 
         }
 
-        public async Task<List<Product> Items ,int totalCount> Get(int position , int skip ,string? desc, int? minPrice, int? maxPrice, int?[] categoryId)
+        public async Task<IEnumerable<Product>> Get(int position , int skip ,string? desc, int? minPrice, int? maxPrice, int?[] categoryId)
         {
 
 
-            var query = myShop.Products.Where(product =>
+          return await myShop.Products.Where(product =>
             (desc == null ? (true) : (product.Description.Contains(desc))
             && (minPrice == null ? (true) : (product.Price >= minPrice))
             && (maxPrice == null ? (true) : (product.Price >= maxPrice))
-            && (categoryId.Length == 0 ? (true) : (categoryId.Contains(product.CategoryId))))).OrderBy(product => product.Price);
+            && (categoryId.Length == 0 ? (true) :
+            (categoryId.Contains(product.CategoryId))))).OrderBy(product => product.Price).
+            ToListAsync();
 
-            Console.WriteLine(query.ToQueryString());
-            List<Product> products = await query.Skip((position - 1) * skip);
-            return await myShop.Products.ToListAsync();
+          
+          
         }
 
     }

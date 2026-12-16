@@ -19,11 +19,11 @@
    "T4TemplatePath": null,
    "Tables": [
       {
-         "Name": "[dbo].[categories]",
+         "Name": "[dbo].[Categories]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[Order_Item]",
+         "Name": "[dbo].[Order_item]",
          "ObjectType": 0
       },
       {

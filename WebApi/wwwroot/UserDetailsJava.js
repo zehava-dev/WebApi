@@ -73,7 +73,7 @@ const writeTheUser = () => {
 
 }
 const put = async () => {
-    const name = document.querySelector("#name").value
+    const firstName = document.querySelector("#name").value
     const lastName = document.querySelector("#lastName").value
     const email = document.querySelector("#email").value
     const password = document.querySelector("#password").value
@@ -82,7 +82,7 @@ const put = async () => {
     console.log(email)
 
     const user = {
-        name,
+        firstName,
         lastName,
         email,
         password,

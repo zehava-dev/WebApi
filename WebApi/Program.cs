@@ -12,7 +12,7 @@ builder.Services.AddControllers();
 builder.Services.AddTransient<IUserRepository, UserRepository>();
 builder.Services.AddTransient<IUserService, UserService>();
 builder.Services.AddDbContext<_330899386Context>(options => options.UseSqlServer(builder.Configuration.GetConnectionString
-    ("Data Source=SRV2\\PUPILS;Initial Catalog=MyShopProject;Integrated Security=True;Trust Server Certificate=True")), ServiceLifetime.Transient);
+    ("Data Source=DESKTOP-4G5A9E;Initial Catalog=MyShop5563;Integrated Security=True;Trust Server Certificate=True")), ServiceLifetime.Transient);
 
 builder.Services.AddTransient<IProductRepository, ProductRepository>();
 builder.Services.AddTransient<IProductService, ProductService>();

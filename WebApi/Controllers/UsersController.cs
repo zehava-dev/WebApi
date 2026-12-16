@@ -3,6 +3,7 @@ using System.Text.Json;
 using Service;
 using Repository;
 using Enitity.Models;
+using Enitity;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -59,7 +60,7 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<ActionResult<User>> Post([FromBody] User user)
         {
-            _logger.LogInformation($"new user sign in by name -{user.Name} password :{user.Password}");
+            _logger.LogInformation($"new user sign in by name -{user.FirstName} password :{user.Password}");
 
 
           await service.Post(user);

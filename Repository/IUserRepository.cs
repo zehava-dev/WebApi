@@ -1,6 +1,6 @@
 ﻿
 using Enitity.Models;
-
+using Enitity;
 namespace Repository
 {
     public interface IUserRepository

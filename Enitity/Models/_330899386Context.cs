@@ -29,14 +29,12 @@ public partial class _330899386Context : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=SRV2\\PUPILS;Initial Catalog=MyShopProject;Integrated Security=True;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-4G5A9E;Initial Catalog=MyShop5563;Integrated Security=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Category>(entity =>
         {
-            entity.ToTable("categories");
-
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.CategoryName)
                 .HasMaxLength(50)
@@ -46,7 +44,7 @@ public partial class _330899386Context : DbContext
         modelBuilder.Entity<Order>(entity =>
         {
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.Data).HasColumnName("data");
+            entity.Property(e => e.Date).HasColumnName("date");
             entity.Property(e => e.Sum).HasColumnName("sum");
             entity.Property(e => e.UserId).HasColumnName("user_id");
 
@@ -57,7 +55,7 @@ public partial class _330899386Context : DbContext
 
         modelBuilder.Entity<OrderItem>(entity =>
         {
-            entity.ToTable("Order_Item");
+            entity.ToTable("Order_item");
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.OrderId).HasColumnName("order_id");
@@ -66,43 +64,43 @@ public partial class _330899386Context : DbContext
 
             entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.OrderId)
-                .HasConstraintName("FK_Order_Item_Orders");
+                .HasConstraintName("FK_Order_item_Orders");
 
             entity.HasOne(d => d.Product).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.ProductId)
-                .HasConstraintName("FK_Order_Item_Products");
+                .HasConstraintName("FK_Order_item_Products");
         });
 
         modelBuilder.Entity<Product>(entity =>
         {
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.CategoryId).HasColumnName("category_id");
-            entity.Property(e => e.Description)
+            entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.ImageUrl)
                 .HasMaxLength(50)
-                .HasColumnName("description");
-            entity.Property(e => e.ImageName)
+                .HasColumnName("image_url");
+            entity.Property(e => e.Name)
                 .HasMaxLength(50)
-                .HasColumnName("image_name");
+                .HasColumnName("name");
             entity.Property(e => e.Price).HasColumnName("price");
-            entity.Property(e => e.ProductName)
-                .HasMaxLength(50)
-                .HasColumnName("product_name");
 
             entity.HasOne(d => d.Category).WithMany(p => p.Products)
                 .HasForeignKey(d => d.CategoryId)
-                .HasConstraintName("FK_Products_categories");
+                .HasConstraintName("FK_Products_Categories");
         });
 
         modelBuilder.Entity<User>(entity =>
         {
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.Email).HasColumnName("email");
+            entity.Property(e => e.Email)
+                .HasMaxLength(50)
+                .HasColumnName("email");
+            entity.Property(e => e.FirstName)
+                .HasMaxLength(50)
+                .HasColumnName("first_name");
             entity.Property(e => e.LastName)
                 .HasMaxLength(50)
-                .HasColumnName("lastName");
-            entity.Property(e => e.Name)
-                .HasMaxLength(50)
-                .HasColumnName("name");
+                .HasColumnName("last_name");
             entity.Property(e => e.Password)
                 .HasMaxLength(50)
                 .HasColumnName("password");

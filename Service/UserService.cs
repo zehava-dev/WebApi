@@ -1,4 +1,6 @@
-﻿using Enitity.Models;
+﻿using Enitity;
+using Enitity.Models;
+
 
 using System.Text.Json;
 using Repository;
@@ -22,7 +24,7 @@ namespace Service
         {
             return await repository.Post(user);
         }
-        public async Task<User> Post(LoginUser user)
+        public async Task<User> Post(Enitity.LoginUser user)
         {
             return await repository.Post(user);
         }

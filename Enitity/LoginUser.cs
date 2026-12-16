@@ -1,13 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-namespace Enitity.Models
+namespace Enitity
 {
     public class LoginUser
     {
-        [EmailAddress]
-
         public string email { get; set; }
-        [Required]
         public string password { get; set; }
     }
 }

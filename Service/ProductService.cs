@@ -15,10 +15,10 @@ namespace Service
             this.repository = repository;
         }
 
-        public async Task<IEnumerable<Product>> Get()
+        public async Task<IEnumerable<Product>> Get(int position, int skip, string? desc, int? minPrice, int? maxPrice, int?[] categoryId)
         {
 
-            return await repository.Get();
+            return await repository.Get(position,skip,desc,minPrice,maxPrice,categoryId);
         }
     }
 }

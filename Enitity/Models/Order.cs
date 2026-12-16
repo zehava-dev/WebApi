@@ -9,7 +9,7 @@ public partial class Order
 {
     public int Id { get; set; }
 
-    public DateOnly? Data { get; set; }
+    public DateOnly? Date { get; set; }
 
     public int? Sum { get; set; }
 
