@@ -1,6 +1,8 @@
 ﻿using Enitity.Models;
 using Microsoft.AspNetCore.Mvc;
 using Service;
+using DTO;
+using AutoMapper;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -11,8 +13,10 @@ namespace WebApi.Controllers
     public class OrderController : ControllerBase
     {
         IOrderService service;
-        public OrderController(IOrderService service)
+        IMapper mapper;
+        public OrderController(IOrderService service, IMapper mapper)
         {
+            this.mapper=mapper;
             this.service = service;
         }
         // GET: api/<OrderController>
@@ -27,10 +31,11 @@ namespace WebApi.Controllers
         public async Task<ActionResult<Order>> Get(int id)
         {
             Order order = await service.Get(id);
-            if (order == null)
+            OrderResDTO orderR =mapper.Map<Order,OrderResDTO>(order);
+            if (orderR == null)
                 return NoContent();
 
-            return Ok(order);
+            return Ok(orderR);
 
 
 
@@ -38,9 +43,13 @@ namespace WebApi.Controllers
 
         // POST api/<OrderController>
         [HttpPost]
-        public async Task<Order> Post(Order order)
+        public async Task<ActionResult<Order>> Post(OrderReqDTO orderReqDTO )
         {
-            return await service.Post(order);
+            Order order = mapper.Map<OrderReqDTO, Order>(orderReqDTO);
+            await service.Post(order);
+            OrderResDTO orderResDTO = mapper.Map<Order, OrderResDTO>(order);
+
+            return CreatedAtAction(nameof(Get), new { id = orderResDTO.Id }, orderResDTO);
         }
         // PUT api/<OrderController>/5
         [HttpPut("{id}")]

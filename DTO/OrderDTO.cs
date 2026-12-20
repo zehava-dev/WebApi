@@ -4,9 +4,9 @@ using System.Text;
 
 namespace DTO
 {
-    internal class OrderDTO
-    {
-        public record OrderItemDTO
+ 
+ 
+    public record OrderItemDTO
    (
       int ProductId,
       int Quantity
@@ -42,4 +42,4 @@ namespace DTO
 
 
     }
-}
+

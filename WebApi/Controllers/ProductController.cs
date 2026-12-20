@@ -1,6 +1,8 @@
 ﻿using Enitity.Models;
 using Microsoft.AspNetCore.Mvc;
 using Service;
+using DTO;
+using AutoMapper;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -11,18 +13,28 @@ namespace WebApi.Controllers
     public class ProductController : ControllerBase
     {
         IProductService service;
-        public ProductController(IProductService service)
+        IMapper mapper;
+        public ProductController(IProductService service, IMapper mapper)
         {
             this.service = service;
+            this.mapper = mapper;
         }
         // GET: api/<ProductController>
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Product>>> Get(int position, int skip, string? desc, int? minPrice, int? maxPrice, int?[] categoryId)
         {
            IEnumerable<Product> product= await service.Get(position, skip, desc, minPrice, maxPrice, categoryId);
-            //if (product != null)
-            return Ok(product);
-            //return NotFound();
+            if (product != null)
+            {
+                IEnumerable<ProductResDTO> productRes = mapper.Map<IEnumerable<Product>, IEnumerable<ProductResDTO>>(product);
+                return Ok(productRes);
+
+            }
+            else
+            {
+                return NotFound();
+
+            }
         }
 
         // GET api/<ProductController>/5

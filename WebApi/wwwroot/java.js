@@ -83,7 +83,7 @@ const postData = async () => {
 
             }
             else {
-                throw Error("error")
+                throw Error(e.message)
             }
         }
        

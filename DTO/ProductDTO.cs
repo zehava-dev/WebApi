@@ -4,9 +4,8 @@ using System.Text;
 
 namespace DTO
 {
-    public class ProductDTO
-    {
-        public record ProductResDTO
+    
+    public record ProductResDTO
   (
 
       int id,
@@ -22,5 +21,5 @@ namespace DTO
       string ImageName
   );
 
-    }
+    
 }
