@@ -25,7 +25,7 @@ namespace Repository
           return await myShop.Products.Where(product =>
             (desc == null ? (true) : (product.Description.Contains(desc))
             && (minPrice == null ? (true) : (product.Price >= minPrice))
-            && (maxPrice == null ? (true) : (product.Price >= maxPrice))
+            && (maxPrice == null ? (true) : (product.Price <= maxPrice))
             && (categoryId.Length == 0 ? (true) :
             (categoryId.Contains(product.CategoryId))))).OrderBy(product => product.Price).
             ToListAsync();
