@@ -1,0 +1,58 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v2.1.7/dab.draft.schema.json",
+  "data-source": {
+    "database-type": "mssql",
+    "connection-string": "Data Source=DESKTOP-4G5A9E;Initial Catalog=MyShop5563;Integrated Security=True;TrustServerCertificate=True"
+  },
+  "runtime": {
+    "rest": { "enabled": false },
+    "graphql": { "enabled": false },
+    "mcp": {
+      "enabled": true,
+      "dml-tools": {
+        "describe-entities": true,
+        "read-records": true,
+        "aggregate-records": true,
+        "create-record": false,
+        "update-record": false,
+        "delete-record": false,
+        "execute-entity": false
+      }
+    },
+    "host": { "mode": "development" }
+  },
+  "entities": {
+    "User": {
+      "description": "Shop users (read-only). The password column is not exposed.",
+      "source": { "object": "dbo.Users", "type": "table" },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            { "action": "read", "fields": { "include": ["*"], "exclude": ["password"] } }
+          ]
+        }
+      ]
+    },
+    "Category": {
+      "description": "Product categories (read-only)",
+      "source": { "object": "dbo.Categories", "type": "table" },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "Product": {
+      "description": "Products (read-only); category_id references Category",
+      "source": { "object": "dbo.Products", "type": "table" },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "Order": {
+      "description": "Orders (read-only); user_id references User",
+      "source": { "object": "dbo.Orders", "type": "table" },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "OrderItem": {
+      "description": "Order lines (read-only); order_id references Order, product_id references Product",
+      "source": { "object": "dbo.Order_item", "type": "table" },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    }
+  }
+}
