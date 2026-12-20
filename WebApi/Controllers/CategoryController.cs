@@ -28,7 +28,7 @@ namespace WebApi.Controllers
             if (category != null)
             {
                 IEnumerable<CategoryDTO> CategoryDTO = mapper.Map<IEnumerable<Category>, IEnumerable<CategoryDTO>>(category);
-                return Ok(category);
+                return Ok(CategoryDTO);
             }
             else
             return NotFound();
