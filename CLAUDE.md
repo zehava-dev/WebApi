@@ -13,7 +13,20 @@ dotnet run --project WebApi --launch-profile https   # https://localhost:7160, h
 
 In Development, Swagger UI is at `/swagger` and the OpenAPI document at `/openapi/v1.json`. The static front end starts at `/home.html`.
 
-There is no test project and no lint configuration.
+There is no lint configuration.
+
+### Tests
+
+```
+dotnet test WebApi.slnx                # everything
+dotnet test WebApi.Tests               # unit tests only (Moq, no database)
+dotnet test WebApi.IntegrationTests    # repositories and HTTP, on LocalDB
+dotnet test WebApi.Tests --filter "FullyQualifiedName~UsersControllerTests.Put_MissingUser_ReturnsNotFound"
+```
+
+The integration tests need SQL Server LocalDB (`(localdb)\MSSQLLocalDB`). They create a temporary `MyShopTests_<guid>` database and delete it at the end.
+
+`_330899386Context.OnConfiguring` always connects to the real shop database, whatever options are passed. Tests must therefore use `TestShopContext` (through `ShopDatabase.CreateContext`), never `_330899386Context` directly. New database tests inherit from `DatabaseTest` and new HTTP tests from `ApiTest`; both start with empty tables.
 
 ## Architecture
 
@@ -26,6 +39,7 @@ A shop API (users, products, categories, orders) in strict layers, one project p
 - Each resource has an interface and class in both `Service` and `Repository`, registered as transient in `WebApi/Program.cs`. A new resource needs both registrations plus maps in `UserMappingProfile` (`WebApi/Mapper.cs`), which holds the maps for all resources.
 - Methods in services and repositories are named after HTTP verbs (`Get`, `Post`, `Put`). `IUserService.Post` is overloaded: `User` registers, `UserLoginDTO` logs in.
 - Many controller actions are still Visual Studio template stubs (for example, all `Delete` actions and product `Post`/`Put`).
+- In the product list, `position` is the page number (from 1) and `skip` is the page size. Without both, all products are returned.
 
 ### Database (database-first)
 
@@ -35,7 +49,7 @@ The connection string in effect is the one hardcoded in `_330899386Context.OnCon
 
 ### Password strength
 
-`PasswordService` returns a zxcvbn score (0–4). `UsersController` rejects registration and update with 400 when the score is below the `PasswordStrong` configuration key, default 3. No appsettings file defines that key (`appsettings.Testing.json` has an unrelated `Logging:password:strong`). The front-end scripts use their own threshold of 2.
+`PasswordService` returns a zxcvbn score (0–4). `UsersController` rejects registration and update with 400 when the score is below the `PasswordStrong` configuration key, default 3. No appsettings file defines that key (`appsettings.Testing.json` has an unrelated `Logging:password:strong`). The front-end scripts repeat the default in `MIN_PASSWORD_SCORE`; keep them in step.
 
 ### Front end
 
@@ -47,9 +61,6 @@ NLog (`WebApi/nlog.config`) writes Info and above as JSON to `c:\tmp\logger-<dat
 
 ## Known issues
 
-- `WebApi` does not compile: `WebApi/Mapper.cs` has `using static DTO.ProductDTO;`, but no such type exists (`DTO/ProductDTO.cs` defines only `ProductResDTO`).
-- DTO and entity names differ without explicit mapping configuration: `Product.Name`/`ImageUrl` vs `ProductResDTO.ProductName`/`ImageName`, `ProductResDTO.CategoryName` is an `int`, and `Order.Date` vs `OrderDate`.
-- `CategoryController.Get` maps to `CategoryDTO` but returns the entities.
-- In `ProductRepository.Get`, `maxPrice` is compared with `>=`, the price and category filters are skipped when `desc` is null (parenthesization), and `position`/`skip` are unused.
-- `UserDetailsJava.js` reads `name` and `password` from the stored user, but `UserResDTO` returns `firstName` and no password.
-- Passwords are stored and compared in plain text, and `UsersController.Post` writes them to the log.
+- Passwords are stored and compared in plain text, and the database collation makes the login comparison case-insensitive.
+- Values over 50 characters in user fields, and orders with an unknown user or product, return 500 instead of 400.
+- Two users can register with the same email.

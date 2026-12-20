@@ -55,11 +55,16 @@ namespace Repository
 
 
         }
-        public async Task Put(int id, User userToUpdate)
+        public async Task<bool> Put(int id, User userToUpdate)
         {
+            bool userExists = await myShop.Users.AnyAsync(user => user.Id == id);
+            if (!userExists)
+                return false;
+
             userToUpdate.Id = id;
-          myShop.Users.Update(userToUpdate);
+            myShop.Users.Update(userToUpdate);
             await myShop.SaveChangesAsync();
+            return true;
 
         }
 

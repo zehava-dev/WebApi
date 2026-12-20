@@ -1,4 +1,7 @@
-﻿let num = 0
+﻿// Must match the server's default for the PasswordStrong setting.
+const MIN_PASSWORD_SCORE = 3
+
+let num = 0
 
 const progress = document.querySelector("progress");
 
@@ -24,7 +27,7 @@ const checkPassword = async () => {
             prog.value = res
             num = res;
 
-            if (res < 2) {
+            if (res < MIN_PASSWORD_SCORE) {
                 alert("your password is low ")
             }
 
@@ -63,7 +66,7 @@ const postData = async () => {
    
 
     try {
-        if (progress.value < 2) {
+        if (progress.value < MIN_PASSWORD_SCORE) {
             throw Error("Your password is not strong enough.")
 
         }
@@ -76,14 +79,12 @@ const postData = async () => {
                 body: JSON.stringify(user)
             });
 
-            const currentUser = await response.json();
-
             if (response.ok) {
                 alert("your sign was succsed")
 
             }
             else {
-                throw Error(e.message)
+                throw Error("The registration failed. Check the details and the password strength.")
             }
         }
        

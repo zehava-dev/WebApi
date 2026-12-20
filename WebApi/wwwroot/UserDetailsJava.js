@@ -1,4 +1,7 @@
-﻿let num = 0
+﻿// Must match the server's default for the PasswordStrong setting.
+const MIN_PASSWORD_SCORE = 3
+
+let num = 0
 const checkPassword = async () => {
 
 
@@ -21,8 +24,8 @@ const checkPassword = async () => {
             prog.value = res
             num = res;
 
-            if (res < 2) {
-                alert("your password is ")
+            if (res < MIN_PASSWORD_SCORE) {
+                alert("your password is low ")
             }
 
 
@@ -47,10 +50,9 @@ const updateDetails = document.querySelector(".updateDetails");
 const details = document.querySelector(".details");
 
 const User = sessionStorage.getItem("currentUser");
-const nameUser1 = JSON.parse(User).name;
+const nameUser1 = JSON.parse(User).firstName;
 const lastName1 = JSON.parse(User).lastName;
 const email1 = JSON.parse(User).email;
-const password1 = JSON.parse(User).password;
 const id = JSON.parse(User).id;
 
 title.textContent = "hi!" +" "+ nameUser1;
@@ -61,12 +63,10 @@ const writeTheUser = () => {
     const name3 = document.querySelector("#name")
     const lastName3 = document.querySelector("#lastName")
     const email3 = document.querySelector("#email")
-    const password3 = document.querySelector("#password")
 
     name3.value = nameUser1;
     lastName3.value = lastName1;
     email3.value = email1;
-    password3.value = password1;
 
 
 
@@ -101,6 +101,11 @@ const put = async () => {
             },
             body: JSON.stringify(user)
         });
+        if (!response.ok) {
+            throw Error("The update failed. Check the details and the password strength.")
+        }
+
+        sessionStorage.setItem("currentUser", JSON.stringify({ id, firstName, lastName, email }));
         window.location.href = "AfterTheUpdate.html";
        
 

@@ -21,7 +21,7 @@ namespace WebApi.Controllers
         }
         // GET: api/<ProductController>
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Product>>> Get(int position, int skip, string? desc, int? minPrice, int? maxPrice, int?[] categoryId)
+        public async Task<ActionResult<IEnumerable<Product>>> Get(int position, int skip, string? desc, int? minPrice, int? maxPrice, [FromQuery] int?[] categoryId)
         {
            IEnumerable<Product> product= await service.Get(position, skip, desc, minPrice, maxPrice, categoryId);
             if (product != null)

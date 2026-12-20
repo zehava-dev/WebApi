@@ -28,9 +28,9 @@ namespace Service
         {
             return await repository.Post(user);
         }
-        public async Task  Put(int id, User user)
+        public async Task<bool> Put(int id, User user)
         {
-           await repository.Put(id, user);
+            return await repository.Put(id, user);
         }
 
     }

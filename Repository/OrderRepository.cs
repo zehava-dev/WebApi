@@ -23,7 +23,7 @@ namespace Repository
         {
 
 
-            return await myShop.Orders.FindAsync(id);
+            return await myShop.Orders.Include(order => order.OrderItems).FirstOrDefaultAsync(order => order.Id == id);
         }
 
 

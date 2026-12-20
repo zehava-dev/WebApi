@@ -9,6 +9,6 @@ namespace Service
          Task<User> Get(int id);
          Task<User> Post(UserLoginDTO user);
          Task<User> Post(User user);
-        Task Put(int id, User user);
+        Task<bool> Put(int id, User user);
     }
 }
